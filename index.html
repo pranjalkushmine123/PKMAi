@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#101116">
+    <meta name="description" content="PKMAi personal AI assistant starter dashboard.">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <title>PKMAi — Personal AI workspace</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Main navigation">
+        <a class="brand" href="#" aria-label="PKMAi home">
+          <span class="brand-mark">P</span>
+          <span>PKM<span class="brand-accent">Ai</span><small>PERSONAL AI WORKSPACE</small></span>
+        </a>
+        <div class="workspace-label">WORKSPACE</div>
+        <nav class="nav-list">
+          <button class="nav-item active" data-view="assistant"><span class="nav-icon">⌘</span> Assistant</button>
+          <button class="nav-item" data-view="studio"><span class="nav-icon">✳</span> Creative studio</button>
+          <button class="nav-item" data-view="integrations"><span class="nav-icon">⎇</span> Integrations <span class="nav-count">4</span></button>
+          <button class="nav-item" data-view="security"><span class="nav-icon">◇</span> Security</button>
+        </nav>
+        <div class="sidebar-bottom">
+          <div class="plan-card">
+            <div class="plan-orb">✦</div>
+            <strong>Your AI, your rules.</strong>
+            <p>Connect a private model backend to unlock real AI responses.</p>
+            <span class="plan-tag">STARTER WORKSPACE</span>
+          </div>
+          <div class="profile">
+            <div class="avatar">PK</div>
+            <div><strong>Personal workspace</strong><small>Local preview</small></div>
+            <span class="profile-menu">···</span>
+          </div>
+        </div>
+      </aside>
+
+      <main class="main">
+        <header class="topbar">
+          <div class="breadcrumbs">Workspace <span>/</span> <strong id="crumb">Assistant</strong></div>
+          <div class="top-actions">
+            <span class="connection"><i></i> Local preview</span>
+            <button class="icon-button" id="securityShortcut" aria-label="Open security">◇</button>
+            <div class="avatar avatar-small">PK</div>
+          </div>
+        </header>
+
+        <section class="view active-view" id="assistantView">
+          <div class="welcome">
+            <div class="eyebrow"><span class="spark">✦</span> YOUR PERSONAL AI WORKSPACE</div>
+            <h1>Make something<br><span>remarkable.</span></h1>
+            <p class="welcome-copy">Think it. Build it. Bring it to life.<br>One workspace for your biggest ideas.</p>
+            <div class="welcome-actions">
+              <button class="button button-primary" data-jump="studio">Explore the studio <span>↗</span></button>
+              <span class="demo-note"><i></i> Demo mode · AI model not connected</span>
+            </div>
+          </div>
+
+          <div class="section-heading">
+            <div><span class="eyebrow">START CREATING</span><h2>Your creative toolkit</h2></div>
+            <button class="text-button" data-jump="studio">View all tools <span>→</span></button>
+          </div>
+          <div class="tool-grid">
+            <button class="tool-card" data-tool="Image creator"><span class="tool-icon icon-image">▧</span><span class="tool-meta">VISUALS</span><strong>Image creator</strong><small>Turn a description into a visual.</small><span class="card-arrow">↗</span></button>
+            <button class="tool-card" data-tool="Video & movie planner"><span class="tool-icon icon-video">▶</span><span class="tool-meta">MOTION</span><strong>Video & movie planner</strong><small>Shape a story, scene by scene.</small><span class="card-arrow">↗</span></button>
+            <button class="tool-card" data-tool="Website builder"><span class="tool-icon icon-web">⌘</span><span class="tool-meta">WEB</span><strong>Website builder</strong><small>Go from concept to a site plan.</small><span class="card-arrow">↗</span></button>
+            <button class="tool-card" data-tool="Game creator"><span class="tool-icon icon-game">◈</span><span class="tool-meta">GAMES</span><strong>Game creator</strong><small>Develop a game idea and prototype.</small><span class="card-arrow">↗</span></button>
+          </div>
+
+          <div class="assistant-panel">
+            <div class="assistant-title"><div class="assistant-avatar">✦</div><div><strong>Talk to your assistant</strong><small>Ask a question or describe what you want to make.</small></div><span class="beta-pill">PREVIEW</span></div>
+            <div class="chat-log" id="chatLog" aria-live="polite">
+              <div class="message assistant-message"><span class="message-mark">✦</span><p>Hi! I’m PKMAi. Choose a creative tool or tell me what you’re imagining. This preview runs locally; connect a model backend for live AI responses.</p></div>
+            </div>
+            <form class="composer" id="chatForm">
+              <label class="sr-only" for="promptInput">Message your assistant</label>
+              <textarea id="promptInput" rows="1" placeholder="Describe an idea, ask a question, or start creating..." required></textarea>
+              <div class="composer-actions"><span class="composer-hint">Enter to send · Shift + Enter for a new line</span><div><button class="mic-button" type="button" id="voiceButton" aria-label="Use voice input" title="Use voice input">♩</button><button class="send-button" type="submit" aria-label="Send message">↑</button></div></div>
+            </form>
+            <div class="privacy-note"><span>◇</span> Your messages stay in this browser preview. No AI provider is connected.</div>
+          </div>
+        </section>
+
+        <section class="view" id="studioView">
+          <div class="page-intro"><span class="eyebrow">MAKE IT REAL</span><h1>Creative studio</h1><p>Pick a starting point. These tools are ready for a secure AI backend.</p></div>
+          <div class="studio-grid">
+            <button class="studio-card" data-tool="Image creator"><span class="tool-icon icon-image">▧</span><span class="tool-meta">VISUALS · IMAGE</span><strong>Image creator</strong><small>Describe an image, explore visual directions, and plan an export flow.</small><span class="coming">BACKEND NEEDED</span></button>
+            <button class="studio-card" data-tool="Video & movie planner"><span class="tool-icon icon-video">▶</span><span class="tool-meta">MOTION · VIDEO</span><strong>Video & movie planner</strong><small>Outline a film, storyboard scenes, and prepare prompts for a video model.</small><span class="coming">BACKEND NEEDED</span></button>
+            <button class="studio-card" data-tool="Website builder"><span class="tool-icon icon-web">⌘</span><span class="tool-meta">WEB · CODE</span><strong>Website builder</strong><small>Turn a brief into a page structure, design direction, and build checklist.</small><span class="coming">BACKEND NEEDED</span></button>
+            <button class="studio-card" data-tool="Game creator"><span class="tool-icon icon-game">◈</span><span class="tool-meta">GAMES · PROTOTYPE</span><strong>Game creator</strong><small>Draft mechanics, level ideas, and a prototype plan for your game.</small><span class="coming">BACKEND NEEDED</span></button>
+          </div>
+          <div class="info-banner"><span>✦</span><p><strong>Creative tools need a model connection.</strong> The UI won’t pretend to generate files until a real provider and secure server are configured.</p></div>
+        </section>
+
+        <section class="view" id="integrationsView">
+          <div class="page-intro"><span class="eyebrow">YOUR CONNECTED WORLD</span><h1>Integrations</h1><p>Connect only official APIs, with clear permissions and revocable access.</p></div>
+          <div class="integration-list">
+            <article class="integration-card"><span class="integration-logo discord-logo">◉</span><div><strong>Discord</strong><small>Bot hosting, commands, and server moderation</small></div><span class="status-pill">NOT CONNECTED</span><button class="connect-button" disabled>Coming soon</button></article>
+            <article class="integration-card"><span class="integration-logo roblox-logo">◇</span><div><strong>Roblox</strong><small>Game development workflow; use authorized Roblox services only</small></div><span class="status-pill">NOT CONNECTED</span><button class="connect-button" disabled>Coming soon</button></article>
+            <article class="integration-card"><span class="integration-logo whatsapp-logo">◔</span><div><strong>WhatsApp</strong><small>Business Platform API for approved messaging workflows</small></div><span class="status-pill">NOT CONNECTED</span><button class="connect-button" disabled>Coming soon</button></article>
+            <article class="integration-card"><span class="integration-logo instagram-logo">◎</span><div><strong>Instagram</strong><small>Meta-approved APIs and account permissions</small></div><span class="status-pill">NOT CONNECTED</span><button class="connect-button" disabled>Coming soon</button></article>
+          </div>
+          <div class="info-banner"><span>◇</span><p><strong>No accounts are linked.</strong> Never paste passwords or access tokens into chat. Future connections should use OAuth and server-side secret storage.</p></div>
+        </section>
+
+        <section class="view" id="securityView">
+          <div class="page-intro"><span class="eyebrow">BUILT WITH CARE</span><h1>Security & privacy</h1><p>What this starter does today—and what must be in place before real integrations.</p></div>
+          <div class="security-grid">
+            <article class="security-card"><span class="security-symbol">◇</span><strong>Local-only preview</strong><p>Messages are held in the current page only. This app sends no prompt to a server.</p><span class="security-state">ACTIVE</span></article>
+            <article class="security-card"><span class="security-symbol">⌑</span><strong>No exposed API keys</strong><p>There are no provider credentials in this frontend. Keep secrets on a protected backend.</p><span class="security-state">ACTIVE</span></article>
+            <article class="security-card"><span class="security-symbol">↗</span><strong>OAuth integrations</strong><p>Use official OAuth flows, least-privilege scopes, and revocable connections.</p><span class="security-state planned">REQUIRED FOR RELEASE</span></article>
+            <article class="security-card"><span class="security-symbol">▤</span><strong>Abuse & access controls</strong><p>Add authentication, rate limits, audit trails, input validation, and deployment monitoring.</p><span class="security-state planned">REQUIRED FOR RELEASE</span></article>
+          </div>
+          <div class="security-callout"><strong>Before going live</strong><p>Set up a backend, secure sign-in, encrypted secret storage, provider-specific permissions, and a privacy policy. Do not use this static preview to store sensitive data.</p></div>
+        </section>
+        <footer class="footer"><span>PKMAi <span class="footer-dot">·</span> Personal AI workspace starter</span><span>Built for ideas, designed with privacy in mind.</span></footer>
+      </main>
+    </div>
+    <script src="app.js"></script>
+  </body>
+</html>
