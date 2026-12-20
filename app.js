@@ -222,3 +222,58 @@ document.addEventListener("keydown", (event) => {
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => showToast("Offline mode could not be enabled.")));
 }
+
+async function refreshAgentStatus() {
+  try {
+    const response = await fetch("/api/status");
+    if (!response.ok) throw new Error("Status unavailable");
+    const status = await response.json();
+    const discordBadge = document.getElementById("discordBadge");
+    const discordStatus = document.getElementById("discordStatus");
+    discordBadge.textContent = status.discord;
+    discordStatus.textContent = status.discord === "ONLINE"
+      ? "Connected and listening for slash commands."
+      : status.discord === "DISABLED"
+        ? "Set Discord credentials in server environment."
+        : status.discord === "ERROR"
+          ? "Connection failed. Check server logs."
+          : "Connecting to Discord.";
+
+    const robloxBadge = document.getElementById("robloxBadge");
+    const robloxStatus = document.getElementById("robloxStatus");
+    robloxBadge.textContent = status.roblox;
+    robloxStatus.textContent = status.roblox === "CONFIGURED"
+      ? "Open Cloud is configured."
+      : "Public profile lookups are available.";
+  } catch {
+    document.getElementById("discordBadge").textContent = "LOCAL UI";
+    document.getElementById("robloxBadge").textContent = "LOCAL UI";
+  }
+}
+
+document.getElementById("robloxForm").addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const userId = document.getElementById("robloxUserId").value.trim();
+  const result = document.getElementById("robloxResult");
+  result.hidden = false;
+  result.textContent = "Looking up the public Roblox profile…";
+  try {
+    const response = await fetch("/api/roblox/connect", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ userId }),
+    });
+    const payload = await response.json();
+    if (!response.ok) throw new Error(payload.error || "Lookup failed.");
+    result.replaceChildren();
+    const name = document.createElement("strong");
+    name.textContent = `${payload.user.name} · User ID ${payload.user.id}`;
+    const description = document.createElement("span");
+    description.textContent = payload.user.description || "No public description.";
+    result.append(name, document.createElement("br"), description);
+  } catch (error) {
+    result.textContent = `${error.message} Start PKMAi with “npm start” to use the Roblox backend.`;
+  }
+});
+
+refreshAgentStatus();

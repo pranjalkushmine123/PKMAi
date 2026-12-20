@@ -12,6 +12,18 @@ python3 -m http.server 8000
 
 Then visit `http://localhost:8000`. Microphone access is browser- and permission-dependent; use localhost or HTTPS.
 
+## Run Discord + Roblox backend
+
+```sh
+npm install
+cp .env.example .env
+npm start
+```
+
+Open `http://127.0.0.1:8787`. The Discord agent is disabled until `DISCORD_BOT_TOKEN` and `DISCORD_APPLICATION_ID` are set in `.env`. For a guild-only bot, also set `DISCORD_GUILD_ID`. The Roblox integration performs official public profile lookups with a numeric user ID. A future Open Cloud integration can use `ROBLOX_API_KEY` and `ROBLOX_UNIVERSE_ID`.
+
+Create Discord credentials in Discord Developer Portal and Roblox credentials in Roblox Creator Dashboard. Add tokens only to `.env` on the server—never in `app.js`, GitHub, screenshots, or public messages.
+
 ## What works in this starter
 
 - Responsive assistant dashboard and navigation

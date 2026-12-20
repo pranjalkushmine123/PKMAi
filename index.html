@@ -100,6 +100,15 @@
 
         <section class="view" id="integrationsView">
           <div class="page-intro"><span class="eyebrow">YOUR CONNECTED WORLD</span><h1>Integrations</h1><p>Connect only official APIs, with clear permissions and revocable access.</p></div>
+          <div class="agent-status-grid">
+            <article class="agent-status-card"><span class="agent-status-icon discord-logo">◉</span><div><strong>Discord agent</strong><small id="discordStatus">Checking backend…</small></div><span class="status-pill" id="discordBadge">CHECKING</span></article>
+            <article class="agent-status-card"><span class="agent-status-icon roblox-logo">◇</span><div><strong>Roblox agent</strong><small id="robloxStatus">Checking backend…</small></div><span class="status-pill" id="robloxBadge">CHECKING</span></article>
+          </div>
+          <form class="roblox-form" id="robloxForm">
+            <div><strong>Preview a public Roblox profile</strong><small>Enter a Roblox numeric user ID. No password or login cookie is collected.</small></div>
+            <div class="roblox-input-row"><label class="sr-only" for="robloxUserId">Roblox user ID</label><input id="robloxUserId" name="userId" inputmode="numeric" pattern="[0-9]+" placeholder="Roblox user ID" required><button type="submit">Look up</button></div>
+          </form>
+          <div class="roblox-result" id="robloxResult" hidden></div>
           <div class="integration-list">
             <article class="integration-card"><span class="integration-logo discord-logo">◉</span><div><strong>Discord</strong><small>Bot hosting, commands, and server moderation</small></div><span class="status-pill">NOT CONNECTED</span><button class="connect-button" disabled>Coming soon</button></article>
             <article class="integration-card"><span class="integration-logo roblox-logo">◇</span><div><strong>Roblox</strong><small>Game development workflow; use authorized Roblox services only</small></div><span class="status-pill">NOT CONNECTED</span><button class="connect-button" disabled>Coming soon</button></article>
