@@ -21,7 +21,7 @@
           <button class="nav-item active" data-view="assistant"><span class="nav-icon">⌘</span> Assistant</button>
           <button class="nav-item" data-view="studio"><span class="nav-icon">✳</span> Creative studio</button>
           <button class="nav-item" data-view="integrations"><span class="nav-icon">⎇</span> Integrations <span class="nav-count">4</span></button>
-          <button class="nav-item" data-view="security"><span class="nav-icon">◇</span> Security</button>
+          <button class="nav-item" data-view="security"><span class="nav-icon">◇</span> Owner & safety</button>
         </nav>
         <div class="sidebar-bottom">
           <div class="plan-card">
@@ -107,13 +107,18 @@
         </section>
 
         <section class="view" id="securityView">
-          <div class="page-intro"><span class="eyebrow">BUILT WITH CARE</span><h1>Security & privacy</h1><p>What this starter does today—and what must be in place before real integrations.</p></div>
+          <div class="page-intro"><span class="eyebrow">TRUST, PERMISSIONS & SAFE ACTIONS</span><h1>Owner access & safety</h1><p>Know who can give instructions, what needs your review, and what PKMAi will never do.</p></div>
+          <div class="security-callout owner-warning"><strong>Owner verification is not active in this preview</strong><p>Anyone using this page can type a message. There is no sign-in or action-capable backend yet. A voice transcript is not proof of identity, and no account or platform is connected.</p></div>
           <div class="security-grid">
             <article class="security-card"><span class="security-symbol">◇</span><strong>Local-only preview</strong><p>Messages are held in the current page only. This app sends no prompt to a server.</p><span class="security-state">ACTIVE</span></article>
             <article class="security-card"><span class="security-symbol">⌑</span><strong>No exposed API keys</strong><p>There are no provider credentials in this frontend. Keep secrets on a protected backend.</p><span class="security-state">ACTIVE</span></article>
             <article class="security-card"><span class="security-symbol">↗</span><strong>OAuth integrations</strong><p>Use official OAuth flows, least-privilege scopes, and revocable connections.</p><span class="security-state planned">REQUIRED FOR RELEASE</span></article>
             <article class="security-card"><span class="security-symbol">▤</span><strong>Abuse & access controls</strong><p>Add authentication, rate limits, audit trails, input validation, and deployment monitoring.</p><span class="security-state planned">REQUIRED FOR RELEASE</span></article>
+            <article class="security-card"><span class="security-symbol">♩</span><strong>Voice is opt-in, not identity</strong><p>The microphone starts only when you press its button. Browser speech recognition may process audio through your browser provider; it does not identify the speaker.</p><span class="security-state">BUTTON-TRIGGERED</span></article>
+            <article class="security-card"><span class="security-symbol">◇</span><strong>Harmful actions stay blocked</strong><p>Requests to break into or take over accounts are refused—even if someone claims to be the owner or confirms. We can explain why and offer account-recovery or security help.</p><span class="security-state">SAFETY BOUNDARY</span></article>
+            <article class="security-card"><span class="security-symbol">✓</span><strong>Review before real actions</strong><p>Safe high-impact actions should show the exact account, content, and effect, then require your explicit approval. Approval never overrides safety rules.</p><span class="security-state planned">BACKEND GATE REQUIRED</span></article>
           </div>
+          <div class="security-callout policy-example"><strong>Safety example</strong><p><span class="example-label">Request</span> “Hack someone’s account.”<br><span class="example-label">PKMAi</span> “I can’t help break into an account, even after confirmation. That violates privacy and can harm someone. I can help secure or recover your own account instead.”</p><p>This small preview rule is only a demonstration, not production-grade safety. Enforce safety and permissions on the backend before enabling actions.</p></div>
           <div class="security-callout"><strong>Before going live</strong><p>Set up a backend, secure sign-in, encrypted secret storage, provider-specific permissions, and a privacy policy. Do not use this static preview to store sensitive data.</p></div>
         </section>
         <footer class="footer"><span>PKMAi <span class="footer-dot">·</span> Personal AI workspace starter</span><span>Built for ideas, designed with privacy in mind.</span></footer>

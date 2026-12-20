@@ -17,6 +17,7 @@ Then visit `http://localhost:8000`. Microphone access is browser- and permission
 - Responsive assistant dashboard and navigation
 - Chat UI that clearly explains it is a local preview; messages are not sent or persisted
 - Optional speech-to-text through the browser Web Speech API
+- Demonstration refusal for direct account-takeover requests; this frontend rule is not a production safety or authentication system
 - Creative-workflow entry points for image, video/movie, website, and game ideas
 - Integration and security pages with explicit unconnected/required states
 
@@ -31,6 +32,8 @@ This starter does **not** call an AI model, generate images/video/games/sites, p
 - Use official OAuth/API flows with least-privilege scopes and revocable tokens.
 - Define retention, encryption, consent, and deletion policies before storing prompts or user data.
 - Review each platform's terms and publishing requirements before enabling automation.
+- Verify the owner with real authentication and enforce authorization on the server; a voice transcript is not identity verification.
+- Require explicit review for safe high-impact actions. Never allow confirmation to override safety boundaries against unauthorized access.
 
 ## Suggested build phases
 

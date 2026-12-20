@@ -42,13 +42,21 @@ function addMessage(text, kind) {
   chatLog.scrollTop = chatLog.scrollHeight;
 }
 
+function getSafetyResponse(text) {
+  const accountAttack = /\b(?:hack|break into|take over|steal|phish)\b[\s\S]{0,80}\b(?:account|id|login|password|credentials)\b|\b(?:account|id|login|password|credentials)\b[\s\S]{0,80}\b(?:hack|break into|take over|steal|phish)\b/i;
+  if (accountAttack.test(text)) {
+    return "I can’t help break into or take over an account, even after confirmation. That violates privacy and could harm someone. I can help secure or recover your own account instead. No action was taken.";
+  }
+  return "This is a local preview, so I can’t generate an AI answer yet. Connect a model through a protected backend to use this assistant. Your message has not been sent anywhere.";
+}
+
 document.getElementById("chatForm").addEventListener("submit", (event) => {
   event.preventDefault();
   const text = promptInput.value.trim();
   if (!text) return;
   addMessage(text, "user");
   promptInput.value = "";
-  addMessage("This is a local preview, so I can’t generate an AI answer yet. Connect a model through a protected backend to use this assistant. Your message has not been sent anywhere.", "assistant");
+  addMessage(getSafetyResponse(text), "assistant");
 });
 
 promptInput.addEventListener("keydown", (event) => {
