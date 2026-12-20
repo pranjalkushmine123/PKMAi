@@ -17,6 +17,8 @@ Then visit `http://localhost:8000`. Microphone access is browser- and permission
 - Responsive assistant dashboard and navigation
 - Chat UI that clearly explains it is a local preview; messages are not sent or persisted
 - Optional speech-to-text through the browser Web Speech API
+- Installable PWA shell with an offline cache
+- Saved local conversation, export to Markdown, clear conversation, themes, and Ctrl/Cmd+K commands
 - Demonstration refusal for direct account-takeover requests; this frontend rule is not a production safety or authentication system
 - Creative-workflow entry points for image, video/movie, website, and game ideas
 - Integration and security pages with explicit unconnected/required states

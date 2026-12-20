@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#101116">
     <meta name="description" content="PKMAi personal AI assistant starter dashboard.">
+    <link rel="manifest" href="manifest.webmanifest">
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <title>PKMAi — Personal AI workspace</title>
     <link rel="stylesheet" href="styles.css">
@@ -43,6 +44,8 @@
           <div class="breadcrumbs">Workspace <span>/</span> <strong id="crumb">Assistant</strong></div>
           <div class="top-actions">
             <span class="connection"><i></i> Local preview</span>
+            <button class="icon-button" id="commandButton" aria-label="Open commands" title="Commands">⌘</button>
+            <button class="icon-button" id="themeButton" aria-label="Toggle theme" title="Theme">◐</button>
             <button class="icon-button" id="securityShortcut" aria-label="Open security">◇</button>
             <div class="avatar avatar-small">PK</div>
           </div>
@@ -78,7 +81,7 @@
             <form class="composer" id="chatForm">
               <label class="sr-only" for="promptInput">Message your assistant</label>
               <textarea id="promptInput" rows="1" placeholder="Describe an idea, ask a question, or start creating..." required></textarea>
-              <div class="composer-actions"><span class="composer-hint">Enter to send · Shift + Enter for a new line</span><div><button class="mic-button" type="button" id="voiceButton" aria-label="Use voice input" title="Use voice input">♩</button><button class="send-button" type="submit" aria-label="Send message">↑</button></div></div>
+              <div class="composer-actions"><span class="composer-hint">Enter to send · Shift + Enter for a new line</span><div><button class="utility-button" type="button" id="exportButton" aria-label="Export conversation" title="Export conversation">⇩</button><button class="utility-button" type="button" id="clearButton" aria-label="Clear conversation" title="Clear conversation">↺</button><button class="mic-button" type="button" id="voiceButton" aria-label="Use voice input" title="Use voice input">♩</button><button class="send-button" type="submit" aria-label="Send message">↑</button></div></div>
             </form>
             <div class="privacy-note"><span>◇</span> Your messages stay in this browser preview. No AI provider is connected.</div>
           </div>
@@ -124,6 +127,15 @@
         <footer class="footer"><span>PKMAi <span class="footer-dot">·</span> Personal AI workspace starter</span><span>Built for ideas, designed with privacy in mind.</span></footer>
       </main>
     </div>
+    <dialog class="command-dialog" id="commandDialog">
+      <form method="dialog">
+        <div class="command-header"><strong>Quick commands</strong><button value="close" aria-label="Close">×</button></div>
+        <label for="commandInput" class="sr-only">Choose a command</label>
+        <input id="commandInput" type="search" autocomplete="off" placeholder="Try “open studio” or “export chat”">
+        <div class="command-results" id="commandResults"></div>
+      </form>
+    </dialog>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
     <script src="app.js"></script>
   </body>
 </html>

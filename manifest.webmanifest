@@ -1,0 +1,17 @@
+{
+  "name": "PKMAi Personal AI Workspace",
+  "short_name": "PKMAi",
+  "description": "A secure local-first personal AI assistant starter.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#101116",
+  "theme_color": "#101116",
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
